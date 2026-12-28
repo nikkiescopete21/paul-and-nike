@@ -96,9 +96,8 @@ dl{margin:0;width:100%}dl div{padding:.5em 0}dl div+div{border-top:1px solid rgb
 .big .rise{position:absolute;top:0;transform-origin:50% 0;will-change:transform}
 .big .flap{transition:none}.big .back .flap{visibility:hidden}
 .big .seal.l{clip-path:polygon(0 0,46% 0,54% 22%,44% 45%,55% 68%,47% 100%,0 100%)}.big .seal.r{clip-path:polygon(46% 0,100% 0,100% 100%,47% 100%,55% 68%,44% 45%,54% 22%)}
-/* sage paper lining, seen once the flap is up */
-.lining{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='40'%3E%3Cg fill='none' stroke='%23d9dfc0' stroke-opacity='.42' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M9 18V5M9 9C6 9 5 7 5 5 8 5 9 7 9 9ZM9 9c3 0 4-2 4-4-3 0-4 2-4 4ZM9 14c-3 0-4-2-4-4 3 0 4 2 4 4ZM9 14c3 0 4-2 4-4-3 0-4 2-4 4Z'/%3E%3Cpath d='M26 38V25M26 29c-3 0-4-2-4-4 3 0 4 2 4 4ZM26 29c3 0 4-2 4-4-3 0-4 2-4 4ZM26 34c-3 0-4-2-4-4 3 0 4 2 4 4ZM26 34c3 0 4-2 4-4-3 0-4 2-4 4Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#66734a,#838f60);clip-path:polygon(9% 12%,93% 12%,93% 70%,9% 70%)}
-.flap .lining{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='40'%3E%3Cg fill='none' stroke='%23d9dfc0' stroke-opacity='.42' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M9 18V5M9 9C6 9 5 7 5 5 8 5 9 7 9 9ZM9 9c3 0 4-2 4-4-3 0-4 2-4 4ZM9 14c-3 0-4-2-4-4 3 0 4 2 4 4ZM9 14c3 0 4-2 4-4-3 0-4 2-4 4Z'/%3E%3Cpath d='M26 38V25M26 29c-3 0-4-2-4-4 3 0 4 2 4 4ZM26 29c3 0 4-2 4-4-3 0-4 2-4 4ZM26 34c-3 0-4-2-4-4 3 0 4 2 4 4ZM26 34c3 0 4-2 4-4-3 0-4 2-4 4Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#77845a,#8f9a6c);clip-path:polygon(13.5% 9.5%,89.5% 9.5%,56% 55.5%,54% 57.6%,51.5% 58.4%,49% 57.6%,47% 55.5%)}
+/* sage paper lining, drawn to the envelope's own measurements; the flap's leaves are upside down so they stand upright once it is up */
+.lining{position:absolute;inset:0;background:url(../assets/img/lining-in.svg) 0 0/100% 100%}.flap .lining{background-image:url(../assets/img/lining-flap.svg)}
 .petal{position:absolute;left:0;top:0;width:15px;height:19px;background:linear-gradient(150deg,#fffaf0,#e6dcc6);border-radius:80% 12% 80% 30%;box-shadow:1px 2px 3px rgba(35,20,8,.3);opacity:0;pointer-events:none}.petal.g{width:10px;height:22px;background:linear-gradient(120deg,#8c9a68,#56653f);border-radius:90% 8% 90% 8%}
 /* a device that turns animation effects off still sees the table fade in, without the movement */
 @media (prefers-reduced-motion:reduce){body.settling :is(#decor,#photos,#player,#deck,#envelope){transition-duration:.6s,.01s,.01s!important;transition-delay:var(--d,0s)!important}}
@@ -241,7 +240,7 @@ fieldset{margin-top:16px;min-width:0}.reply legend{margin:0 0 8px}
 #cat .b-leg-1{transform-origin:30.7% 65%}#cat .b-leg-2{transform-origin:60.7% 65%}#cat .b-leg-3{transform-origin:25.7% 65%}#cat .b-leg-4{transform-origin:64.6% 65%}
 /* a cat's walk: one paw at a time, near hind, near front, far hind, far front. Each paw stays down longer than it swings */
 #cat :is(.b-leg-1,.b-leg-2,.b-leg-3,.b-leg-4){--c:calc(var(--step,.46s)*1.5);animation:bstep var(--c) linear infinite}
-#cat .b-leg-3{animation-delay:calc(var(--c)*-.75)}#cat .b-leg-2{animation-delay:calc(var(--c)*-.5)}#cat .b-leg-1{animation-delay:calc(var(--c)*-.25)}
+#cat .b-leg-4{animation-delay:calc(var(--c)*-.75)}#cat .b-leg-1{animation-delay:calc(var(--c)*-.5)}#cat .b-leg-2{animation-delay:calc(var(--c)*-.25)}
 #cat .b-bob{animation:bbob calc(var(--step,.46s)*.375) ease-in-out infinite alternate}
 #cat .b-look{transform-origin:50% 48%;animation:blook 6s ease-in-out infinite}
 #cat :is(.b-walk-happy,.b-sit-happy){opacity:0;animation:bblink 4.3s step-end infinite}
@@ -250,7 +249,7 @@ fieldset{margin-top:16px;min-width:0}.reply legend{margin:0 0 8px}
 #cat.still :is(.b-walk img,.b-bob){animation-play-state:paused}
 @keyframes bblink{0%,95%,100%{opacity:0}96%{opacity:1}98.5%{opacity:0}}
 @keyframes btail{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
-@keyframes bstep{0%{transform:rotate(20deg)}62%{transform:rotate(-20deg);animation-timing-function:ease-in}74%{transform:translateY(-2.5%) rotate(-12deg) scaleY(.84);animation-timing-function:linear}88%{transform:translateY(-2.5%) rotate(13deg) scaleY(.86);animation-timing-function:ease-out}100%{transform:rotate(20deg)}}
+@keyframes bstep{0%{transform:rotate(-20deg)}62%{transform:rotate(20deg);animation-timing-function:ease-in}74%{transform:translateY(-2.5%) rotate(12deg) scaleY(.84);animation-timing-function:linear}88%{transform:translateY(-2.5%) rotate(-13deg) scaleY(.86);animation-timing-function:ease-out}100%{transform:rotate(-20deg)}}
 @keyframes bbob{to{transform:translateY(-1.4%)}}
 @keyframes broll{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 @keyframes bpaw{from{transform:translate(-2%,1%) rotate(-10deg)}to{transform:translate(2%,-1.5%) rotate(10deg)}}
