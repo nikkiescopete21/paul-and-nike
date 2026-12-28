@@ -41,7 +41,7 @@ async function pause(ms) { cat.classList.add('still'); await rest(ms); cat.class
 async function rest(ms) { const t0 = performance.now(), id = run; while (id === run && (performance.now() - t0 < ms || performance.now() - pets < 2200)) await wait(200); }
 const opening = document.querySelector('#opening'); let lobby = true;
 function measure() {
-  if (lobby) { // on the opening page he stays below the words
+  if (lobby) { // on the opening page he stays below the envelope
     const W = innerWidth, H = innerHeight, room = H - box(opening.querySelector('#open')).b;
     size = Math.max(64, Math.min(W * .32, room * .92, 200)); cat.style.setProperty('--k', size + 'px');
     return { W, H, port: true, y: H - size * .686 - Math.max(4, H * .012), rise: Math.max(0, Math.min(size * .5, room - size * .8)), spot: W * .5 - size * .5 };

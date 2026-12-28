@@ -20,12 +20,12 @@ function tween(ms, fn, ease = easeOut) {
 // [id, width/height ratio of the original photo, table print style]
 const PHOTOS = [
   ['gazebo', 1250/1500], ['embrace', 1448/1086], ['kiss', 1000/1500], ['heart', 1500/1000], ['lawn', 1345/1500], ['porch', 1000/1500],
-  ['bouquet', 1090/1024], ['bride', 1000/1500], ['balcony', 1500/1000], ['hug', 1000/1500],
+  ['bouquet', 1090/1024], ['bride', 1000/1500], ['balcony', 1500/1000],
   ['laugh', 1000/1500], ['whisper', 1500/913], ['rock', 1050/1500], ['steps', 1000/1500], ['bench', 1000/1500], ['touch', 1500/1000],
   ['roses', 1000/1500], ['book', 1500/1000], ['wave', 1500/867], ['window', 1500/1000],
   ['across', 1500/1000], ['cabin', 1500/1000], ['smile', 1477/1000], ['wagon', 1000/1500], ['gazebo2', 1000/1500], ['sun', 1500/1000], ['golden', 1000/1500], ['peek', 1500/1000], ['doorway', 1448/1086], ['gaze', 1000/1500], ['silly', 1000/1500], ['cheer', 1500/1000], ['close', 1448/1086], ['curtain', 1500/848]
 ].map(([id, r]) => ({ id, r }));
-const ALT = { gazebo:'Paul and Nike arm in arm by a garden gazebo', embrace:'Paul and Nike embracing in front of pine trees', kiss:'Paul and Nike leaning in for a kiss', heart:'Paul and Nike making a heart with their hands', lawn:'Paul and Nike sitting on the grass in sunglasses', porch:'Paul and Nike laughing on the cabin steps', bouquet:'Paul and Nike facing each other with a white bouquet', bride:'Nike holding white flowers in the garden', balcony:'Paul and Nike laughing on the cabin balcony', hug:'Paul and Nike hugging in the garden', laugh:'Paul and Nike laughing arm in arm', whisper:'Paul and Nike behind a white bouquet', rock:'Paul and Nike making playful hand signs on the grass', steps:'Paul and Nike resting on the cabin steps', bench:'Nike leaning on Paul on a garden bench', touch:'Nike touching the face of Paul', roses:'Nike holding out a bouquet of white roses', book:'Paul peeking over a red book beside Nike', wave:'Paul and Nike waving from the balcony', window:'Paul and Nike leaning on the balcony rail', across:'Paul and Nike facing each other across a balcony rail', cabin:'Paul and Nike in front of a log cabin', smile:'Paul and Nike resting their chins on their hands', wagon:'Nike holding a bouquet beside a wooden wagon', gazebo2:'Paul and Nike standing in front of the gazebo', sun:'Paul and Nike sitting on the grass', golden:'Nike smiling behind Paul in the garden', peek:'Paul holding Nike on the cabin balcony', doorway:'Paul and Nike hugging in front of the pine trees', gaze:'Paul and Nike looking at each other in the garden', silly:'Paul and Nike making funny faces', cheer:'Paul and Nike cheering on the cabin balcony', close:'Nike looking up at Paul on the balcony', curtain:'Paul and Nike standing together with a bouquet' };
+const ALT = { gazebo:'Paul and Nike arm in arm by a garden gazebo', embrace:'Paul and Nike embracing in front of pine trees', kiss:'Paul and Nike leaning in for a kiss', heart:'Paul and Nike making a heart with their hands', lawn:'Paul and Nike sitting on the grass in sunglasses', porch:'Paul and Nike laughing on the cabin steps', bouquet:'Paul and Nike facing each other with a white bouquet', bride:'Nike holding white flowers in the garden', balcony:'Paul and Nike laughing on the cabin balcony', laugh:'Paul and Nike laughing arm in arm', whisper:'Paul and Nike behind a white bouquet', rock:'Paul and Nike making playful hand signs on the grass', steps:'Paul and Nike resting on the cabin steps', bench:'Nike leaning on Paul on a garden bench', touch:'Nike touching the face of Paul', roses:'Nike holding out a bouquet of white roses', book:'Paul peeking over a red book beside Nike', wave:'Paul and Nike waving from the balcony', window:'Paul and Nike leaning on the balcony rail', across:'Paul and Nike facing each other across a balcony rail', cabin:'Paul and Nike in front of a log cabin', smile:'Paul and Nike resting their chins on their hands', wagon:'Nike holding a bouquet beside a wooden wagon', gazebo2:'Paul and Nike standing in front of the gazebo', sun:'Paul and Nike sitting on the grass', golden:'Nike smiling behind Paul in the garden', peek:'Paul holding Nike on the cabin balcony', doorway:'Paul and Nike hugging in front of the pine trees', gaze:'Paul and Nike looking at each other in the garden', silly:'Paul and Nike making funny faces', cheer:'Paul and Nike cheering on the cabin balcony', close:'Nike looking up at Paul on the balcony', curtain:'Paul and Nike standing together with a bouquet' };
 
 /* Two separate arrangements. x is a share of the width. In portrait, y runs
    0-1 from the top edge to the deck, 1-2 along the deck, 2-3 below it.
@@ -36,7 +36,7 @@ const SCENES = {
     decor: { lace:[.62,2.25,1.15,-6,1], ribbon:[.965,1.16,.28,14,1], flowers:[1.03,2.10,.56,28,2], pearls:[.50,2.22,.42,12,3], rings:[.615,2.62,.17,-8,6], ribbon2:[.10,1.03,.6,-24,1], sprig:[-.01,2.0,.32,205,5], pressed:[.62,1.02,.24,30,1], stamp:[0,0,0,0,1] }
   },
   landscape: {
-    photos: { gazebo:[.525,.27,.150,6,4], hug:[.53,.60,.12,-7,3], heart:[.46,.95,.19,5,3], lawn:[.07,.80,.155,-10,6], cheer:[.20,.95,.17,6,5], cabin:[.235,.665,.15,-5,3], bouquet:[.60,.99,.15,-8,2], porch:[.575,.03,.11,10,2], embrace:[.945,.13,.20,8,3], silly:[.985,.36,.11,-6,4], kiss:[.95,.60,.13,-7,5], gaze:[.99,.80,.12,7,3], bride:[.93,.97,.12,-9,4], smile:[.73,1.0,.17,4,2], doorway:[.70,.0,.16,-5,2], golden:[.83,.0,.11,9,2] },
+    photos: { gazebo:[.525,.27,.150,6,4], laugh:[.53,.60,.12,-7,3], heart:[.46,.95,.19,5,3], lawn:[.07,.80,.155,-10,6], cheer:[.20,.95,.17,6,5], cabin:[.235,.665,.15,-5,3], bouquet:[.60,.99,.15,-8,2], porch:[.575,.03,.11,10,2], embrace:[.945,.13,.20,8,3], silly:[.985,.36,.11,-6,4], kiss:[.95,.60,.13,-7,5], gaze:[.99,.80,.12,7,3], bride:[.93,.97,.12,-9,4], smile:[.73,1.0,.17,4,2], doorway:[.70,.0,.16,-5,2], golden:[.83,.0,.11,9,2] },
     decor: { lace:[.70,.985,.62,-4,1], ribbon:[.86,.40,.155,18,1], flowers:[.015,.05,.36,-30,8], pearls:[.49,.445,.21,-16,5], rings:[.335,.93,.09,12,6], ribbon2:[.17,.90,.36,-9,2], sprig:[.995,.37,.15,-60,6], pressed:[.40,.10,.12,-24,1], stamp:[.435,.72,.12,-20,6] }
   }
 };
@@ -232,6 +232,7 @@ const closers = { reader: closeReader, viewer: closeViewer, rsvp: closeRsvp };
 $$('.layer').forEach(l => l.addEventListener('click', e => { if (e.target.closest('[data-close]')) closers[l.id](); }));
 addEventListener('keydown', e => {
   if (!open) return; if (e.key === 'Escape') return closers[open.id]();
+  if (open.id === 'reader' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) stepCard(e.key === 'ArrowRight' ? 1 : -1);
   if (open.id === 'viewer' && e.key === 'ArrowRight') step(1); if (open.id === 'viewer' && e.key === 'ArrowLeft') step(-1);
   if (e.key === 'Tab') { const f = $$('a[href],button,input,textarea,[tabindex="0"]', open).filter(x => x.offsetParent !== null && !x.disabled && getComputedStyle(x).visibility !== 'hidden'); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && (document.activeElement === a || !f.includes(document.activeElement))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
@@ -240,12 +241,34 @@ addEventListener('keydown', e => {
 const reader = $('#reader'), sheet = $('.sheet', reader); let rBusy = false;
 function openReader() {
   if (open || rBusy) return; const c = order[0].el, vh = innerHeight; const w = Math.min(innerWidth * .955, (vh - 84) / 1.22, 600), h = Math.min(w * 1.46, vh - 76); sizeCard(sheet, w, h);
-  sheet.className = 'sheet ' + c.className; sheet.innerHTML = c.innerHTML; sheet.setAttribute('aria-label', c.getAttribute('aria-label'));
+  fillSheet();
   Object.assign(sheet.style, { width: w + 'px', height: h + 'px', left: (innerWidth - w) / 2 + 'px', top: Math.max(62, (vh - h) / 2 + 10) + 'px' });
   if (parseFloat(sheet.style.top) + h > vh - 6) sheet.style.top = vh - h - 8 + 'px';
-  const b = $('[data-open-rsvp]', sheet); if (b) b.onclick = async () => { await closeReader(); openRsvp(); };
-  showLayer(reader, sheet); c.style.visibility = 'hidden'; fly(sheet, true);
+  sheet.style.transform = ''; showLayer(reader, sheet); c.style.visibility = 'hidden'; fly(sheet, true).then(() => { if (open === reader && !rBusy) sheet.getAnimations().forEach(a => a.cancel()); }).catch(() => {});
 }
+function fillSheet() {
+  const c = order[0].el; sheet.className = 'sheet ' + c.className; sheet.innerHTML = c.innerHTML; sheet.setAttribute('aria-label', c.getAttribute('aria-label'));
+  const b = $('[data-open-rsvp]', sheet); if (b) b.onclick = async () => { await closeReader(); openRsvp(); };
+}
+/* swiping the card that is held close: the deck underneath keeps up, so closing returns the right card */
+const slideCard = x => sheet.style.transform = x ? `translate(${x}px,0) rotate(${x / innerWidth * 6}deg)` : '';
+async function stepCard(d, from = 0, v = 0) {
+  if (rBusy || open !== reader || sheet.getAnimations().length) return; rBusy = true;
+  const out = -d * innerWidth * 1.08;
+  await tween(clamp(280 - Math.abs(v) * 60, 170, 280), t => slideCard(lerp(from, out, t))).done;
+  order[0].el.style.visibility = ''; d > 0 ? order.push(order.shift()) : order.unshift(order.pop()); render(); order[0].el.style.visibility = 'hidden';
+  fillSheet(); slideCard(-out); await tween(320, t => slideCard(-out * (1 - t))).done; slideCard(0); rBusy = false;
+}
+let axis = 0; // 1 sideways, 2 up and down (left to the card's own scrolling)
+gesture(sheet, {
+  start: () => { axis = 0; return !rBusy && !sheet.getAnimations().length; },
+  move(dx, dy) { if (rBusy) return; axis = axis || (Math.abs(dx) > Math.abs(dy) ? 1 : 2); if (axis === 1) slideCard(dx); },
+  end(dx, dy, v, c) {
+    if (rBusy || axis !== 1) return;
+    if (!c && (Math.abs(dx) > 70 || (Math.abs(v) > .35 && Math.abs(dx) > 18 && Math.sign(v) === Math.sign(dx)))) return stepCard(dx < 0 ? 1 : -1, dx, v);
+    rBusy = true; tween(240, t => slideCard(dx * (1 - t))).done.then(() => { slideCard(0); rBusy = false; });
+  }
+});
 function fly(el, inn, ms = 430) {
   const r = { w: S.cw, x: S.dx, y: S.dy }, w = parseFloat(el.style.width), cx = parseFloat(el.style.left) + w / 2, cy = parseFloat(el.style.top) + parseFloat(el.style.height) / 2;
   const from = `translate(${r.x - cx}px,${r.y - cy}px) rotate(-.8deg) scale(${r.w / w})`, k = [{ transform: from }, { transform: 'none' }];
@@ -256,7 +279,8 @@ async function closeReader() { if (rBusy || open !== reader) return; rBusy = tru
 /* photographs */
 const viewer = $('#viewer'), print = $('.print', viewer), pimg = $('img', print); let cur = 0, vBusy = false;
 function fit(i) { const r = PHOTOS[i].r, maxW = innerWidth - 24, maxH = innerHeight - 128, b = clamp(innerWidth * .025, 8, 20); let iw = Math.min(maxW - 2*b, (maxH - 2*b) * r); const ih = iw / r;
-  Object.assign(print.style, { width: iw + 2*b + 'px', height: ih + 2*b + 'px', padding: b + 'px', left: (innerWidth - iw - 2*b) / 2 + 'px', top: (innerHeight - ih - 2*b) / 2 + 8 + 'px' }); }
+  Object.assign(print.style, { width: iw + 2*b + 'px', height: ih + 2*b + 'px', padding: b + 'px', left: (innerWidth - iw - 2*b) / 2 + 'px', top: (innerHeight - ih - 2*b) / 2 + 8 + 'px' });
+  $('.guide', viewer).style.top = (innerHeight + ih + 2*b) / 2 + 20 + 'px'; }
 function load(i) { cur = i; const p = PHOTOS[i], full = `assets/photos/${p.id}.webp`; pimg.src = `assets/photos/${p.id}-s.webp`; pimg.alt = ALT[p.id]; const im = new Image(); im.src = full; im.decode().then(() => { if (cur === i) pimg.src = full; }).catch(() => {}); fit(i);
   for (const d of [1, -1]) new Image().src = `assets/photos/${PHOTOS[(i + d + PHOTOS.length) % PHOTOS.length].id}.webp`; }
 const onTable = i => { const o = photoEls[PHOTOS[i].id]; return o && o.el.style.display !== 'none' ? o : null; };
