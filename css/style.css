@@ -23,8 +23,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:
 
 /* everything settles on the table after opening */
 #decor,#photos,#player,#deck,#envelope{transition:opacity .7s ease var(--d,0s),scale .95s var(--ease) var(--d,0s),translate .95s var(--ease) var(--d,0s)}
-.closed :is(#decor,#photos,#player,#deck,#envelope){opacity:0;scale:1.12;translate:0 -14px;pointer-events:none}
-#player{--d:.1s}#decor{--d:.05s}#photos{--d:.25s}#deck{--d:.35s}#envelope{--d:.5s}
+.closed :is(#decor,#photos,#player,#deck,#envelope){opacity:.002;scale:1.12;translate:0 -14px;pointer-events:none}
+#player{--d:.05s}#decor{--d:0s}#photos{--d:.18s}#envelope{--d:.42s}#deck{--d:.42s;transition-duration:.34s}.closed #deck{scale:1;translate:0 0}
 
 /* record player */
 #player{z-index:12;aspect-ratio:40/32}
@@ -84,23 +84,27 @@ dl{margin:0;width:100%}dl div{padding:.5em 0}dl div+div{border-top:1px solid rgb
 .layer-rsvp #envelope{visibility:hidden}
 
 /* opening */
-#opening{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:var(--st) 0 var(--sb)}
-#opening .env{position:relative;width:min(94vw,70vh,620px);rotate:-4deg;transition:transform 1.1s var(--ease),opacity .5s ease .75s}
+#opening{position:fixed;inset:0;overflow:hidden;overflow:clip;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:var(--st) 0 var(--sb)}
+#opening .env{position:relative;width:min(94vw,70vh,620px);rotate:-4deg;cursor:pointer}
 .env .flap{position:absolute;inset:0;transform-origin:50% 10.5%;transition:transform .7s cubic-bezier(.5,0,.3,1);transform:perspective(900px) rotateX(0)}
 .env .flap img{width:100%;height:100%}
 .peek{position:absolute;left:13%;right:13%;top:16%;height:68%;background:url(../assets/img/card.webp) center/100% 100%;box-shadow:1px 2px 5px rgba(35,20,8,.3);transition:transform .9s var(--ease) .3s}
 #open{min-height:52px;padding:0 24px;color:#f7f1e2;font:italic 600 30px/1 Cormorant,serif;text-shadow:0 1px 3px rgba(25,12,3,.85),0 0 16px rgba(25,12,3,.55);transition:opacity .3s}
-#opening .env{cursor:pointer}
-#opening .seal{transition:opacity .25s,transform .35s}
-#opening.go .seal{opacity:0;transform:scale(1.12) rotate(8deg)}
-#opening.go .flap{transform:perspective(900px) rotateX(178deg);z-index:0}
-#opening.go .peek{transform:translateY(-46%)}
-#opening.go .env{opacity:0;transform:scale(1.14)}#opening.go #open{min-height:52px;padding:0 24px;color:#f7f1e2;font:italic 600 30px/1 Cormorant,serif;text-shadow:0 1px 3px rgba(25,12,3,.85),0 0 16px rgba(25,12,3,.55);transition:opacity .3s}
-#opening .env{cursor:pointer}
-#opening.go{pointer-events:none}
+#opening.opened{pointer-events:none}
+.big .sh,.big .win{position:absolute;inset:0}.big .sh>img:not(.seal){position:absolute;inset:0;width:100%;height:100%}
+.big .win{clip-path:inset(-300vh -100vw 11% -100vw)}.big .win.out{clip-path:none;z-index:2}
+.big .rise{position:absolute;top:0;transform-origin:50% 0;will-change:transform}
+.big .flap{transition:none}.big .back .flap{visibility:hidden}
+.big .seal.l{clip-path:polygon(0 0,46% 0,54% 22%,44% 45%,55% 68%,47% 100%,0 100%)}.big .seal.r{clip-path:polygon(46% 0,100% 0,100% 100%,47% 100%,55% 68%,44% 45%,54% 22%)}
+/* sage paper lining, seen once the flap is up */
+.lining{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='40'%3E%3Cg fill='none' stroke='%23d9dfc0' stroke-opacity='.42' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M9 18V5M9 9C6 9 5 7 5 5 8 5 9 7 9 9ZM9 9c3 0 4-2 4-4-3 0-4 2-4 4ZM9 14c-3 0-4-2-4-4 3 0 4 2 4 4ZM9 14c3 0 4-2 4-4-3 0-4 2-4 4Z'/%3E%3Cpath d='M26 38V25M26 29c-3 0-4-2-4-4 3 0 4 2 4 4ZM26 29c3 0 4-2 4-4-3 0-4 2-4 4ZM26 34c-3 0-4-2-4-4 3 0 4 2 4 4ZM26 34c3 0 4-2 4-4-3 0-4 2-4 4Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#66734a,#838f60);clip-path:polygon(9% 12%,93% 12%,93% 70%,9% 70%)}
+.flap .lining{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='40'%3E%3Cg fill='none' stroke='%23d9dfc0' stroke-opacity='.42' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M9 18V5M9 9C6 9 5 7 5 5 8 5 9 7 9 9ZM9 9c3 0 4-2 4-4-3 0-4 2-4 4ZM9 14c-3 0-4-2-4-4 3 0 4 2 4 4ZM9 14c3 0 4-2 4-4-3 0-4 2-4 4Z'/%3E%3Cpath d='M26 38V25M26 29c-3 0-4-2-4-4 3 0 4 2 4 4ZM26 29c3 0 4-2 4-4-3 0-4 2-4 4ZM26 34c-3 0-4-2-4-4 3 0 4 2 4 4ZM26 34c3 0 4-2 4-4-3 0-4 2-4 4Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#77845a,#8f9a6c);clip-path:polygon(13.5% 9.5%,89.5% 9.5%,56% 55.5%,54% 57.6%,51.5% 58.4%,49% 57.6%,47% 55.5%)}
+.petal{position:absolute;left:0;top:0;width:15px;height:19px;background:linear-gradient(150deg,#fffaf0,#e6dcc6);border-radius:80% 12% 80% 30%;box-shadow:1px 2px 3px rgba(35,20,8,.3);opacity:0;pointer-events:none}.petal.g{width:10px;height:22px;background:linear-gradient(120deg,#8c9a68,#56653f);border-radius:90% 8% 90% 8%}
+/* a device that turns animation effects off still sees the table fade in, without the movement */
+@media (prefers-reduced-motion:reduce){body.settling :is(#decor,#photos,#player,#deck,#envelope){transition-duration:.6s,.01s,.01s!important;transition-delay:var(--d,0s)!important}}
 
-#opening .dress{position:absolute;z-index:-1;transition:opacity .5s ease .4s,transform 1s var(--ease)}#opening .o1{width:min(66vw,420px);right:-15vw;top:-5vh;rotate:28deg}#opening .o2{width:min(120vw,900px);left:-14vw;bottom:-6vh;rotate:5deg}#opening .o3{width:min(44vw,280px);left:-15vw;bottom:9vh;rotate:190deg}#opening .o4{width:min(58vw,380px);left:4vw;top:7vh;rotate:-14deg}
-@media (min-width:800px){#opening .o1{right:4vw}#opening .o3{left:4vw}#opening .o4{left:14vw}}#opening.go .dress{opacity:0;transform:scale(1.12)}
+#opening .dress{position:absolute;z-index:-1}#opening .o1{width:min(66vw,420px);right:-15vw;top:-5vh;rotate:28deg}#opening .o2{width:min(120vw,900px);left:-14vw;bottom:-6vh;rotate:5deg}#opening .o3{width:min(44vw,280px);left:-15vw;bottom:9vh;rotate:190deg}#opening .o4{width:min(58vw,380px);left:4vw;top:7vh;rotate:-14deg}
+@media (min-width:800px){#opening .o1{right:4vw}#opening .o3{left:4vw}#opening .o4{left:14vw}}
 
 /* layers */
 .layer{position:fixed;inset:0;z-index:300}
@@ -219,6 +223,8 @@ fieldset{margin-top:16px;min-width:0}.reply legend{margin:0 0 8px}
 #cat .b-back{inset:auto auto -13% 20%;width:66%;aspect-ratio:900/1300;transform:rotate(-64deg);transform-origin:50% 50%}
 #cat .b-roll{transform-origin:50% 62%;animation:broll 3.2s ease-in-out infinite}
 #cat .b-back .b-look{transform-origin:50% 42%;animation-duration:7s}
+/* taller than the other layers, so the tips of his ears fit */
+#cat :is(.b-back-head,.b-back-happy){top:-7.6923%;height:107.6923%}
 #cat .b-back-tail{transform-origin:50% 82%;animation:btail 1.2s ease-in-out infinite alternate}
 #cat .b-paw-1{transform-origin:33% 50%;animation:bpaw 1.1s ease-in-out infinite alternate}#cat .b-paw-2{transform-origin:67% 50%;animation:bpaw 1.3s ease-in-out -.6s infinite alternate-reverse}
 #cat .b-paw-3{transform-origin:36% 74%;animation:bpaw 1.7s ease-in-out -.4s infinite alternate-reverse}#cat .b-paw-4{transform-origin:64% 74%;animation:bpaw 1.5s ease-in-out infinite alternate}
@@ -233,8 +239,10 @@ fieldset{margin-top:16px;min-width:0}.reply legend{margin:0 0 8px}
 #cat .b-walk-tail{transform-origin:21% 54%;animation:btail 1.4s ease-in-out infinite alternate}
 #cat .b-sit-tail{transform-origin:66% 90%;animation:btail 1.9s ease-in-out infinite alternate}
 #cat .b-leg-1{transform-origin:30.7% 65%}#cat .b-leg-2{transform-origin:60.7% 65%}#cat .b-leg-3{transform-origin:25.7% 65%}#cat .b-leg-4{transform-origin:64.6% 65%}
-#cat :is(.b-leg-1,.b-leg-4){animation:bstep var(--step,.46s) ease-in-out infinite alternate}#cat :is(.b-leg-2,.b-leg-3){animation:bstep var(--step,.46s) ease-in-out -.46s infinite alternate}
-#cat .b-bob{animation:bbob .23s ease-in-out infinite alternate}
+/* a cat's walk: one paw at a time, near hind, near front, far hind, far front. Each paw stays down longer than it swings */
+#cat :is(.b-leg-1,.b-leg-2,.b-leg-3,.b-leg-4){--c:calc(var(--step,.46s)*1.5);animation:bstep var(--c) linear infinite}
+#cat .b-leg-3{animation-delay:calc(var(--c)*-.75)}#cat .b-leg-2{animation-delay:calc(var(--c)*-.5)}#cat .b-leg-1{animation-delay:calc(var(--c)*-.25)}
+#cat .b-bob{animation:bbob calc(var(--step,.46s)*.375) ease-in-out infinite alternate}
 #cat .b-look{transform-origin:50% 48%;animation:blook 6s ease-in-out infinite}
 #cat :is(.b-walk-happy,.b-sit-happy){opacity:0;animation:bblink 4.3s step-end infinite}
 #cat.happy :is(.b-walk-happy,.b-sit-happy){opacity:1;animation:none}
@@ -242,7 +250,7 @@ fieldset{margin-top:16px;min-width:0}.reply legend{margin:0 0 8px}
 #cat.still :is(.b-walk img,.b-bob){animation-play-state:paused}
 @keyframes bblink{0%,95%,100%{opacity:0}96%{opacity:1}98.5%{opacity:0}}
 @keyframes btail{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
-@keyframes bstep{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+@keyframes bstep{0%{transform:rotate(20deg)}62%{transform:rotate(-20deg);animation-timing-function:ease-in}74%{transform:translateY(-2.5%) rotate(-12deg) scaleY(.84);animation-timing-function:linear}88%{transform:translateY(-2.5%) rotate(13deg) scaleY(.86);animation-timing-function:ease-out}100%{transform:rotate(20deg)}}
 @keyframes bbob{to{transform:translateY(-1.4%)}}
 @keyframes broll{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 @keyframes bpaw{from{transform:translate(-2%,1%) rotate(-10deg)}to{transform:translate(2%,-1.5%) rotate(10deg)}}
@@ -254,4 +262,10 @@ fieldset{margin-top:16px;min-width:0}.reply legend{margin:0 0 8px}
 .b-heart{position:absolute;left:50%;top:0;width:18%;pointer-events:none;z-index:2}.b-heart svg{display:block;width:100%;fill:#c0705a;stroke:#fffaf0;stroke-width:1.6}
 @media (prefers-reduced-motion:reduce){#cat .b-bob,#cat .b-roll{animation:none}}
 .b-yarn{position:absolute;left:0;top:0;pointer-events:none;border-radius:50%;filter:drop-shadow(1px 3px 2px rgba(25,12,3,.45))}.b-yarn svg{display:block;width:100%;height:100%;stroke:none}
+/* asleep on his back: eyes shut, slow breathing, paws gone soft */
+#cat.sleep .b-back-happy{opacity:1;animation:none}#cat.sleep .b-roll{animation:bbreathe 3.4s ease-in-out infinite}#cat.sleep .b-back .b-look{animation:none;transform:rotate(-7deg)}
+#cat.sleep :is(.b-paw-1,.b-paw-2,.b-paw-3,.b-paw-4){animation:bsoft 3.4s ease-in-out infinite alternate}#cat.sleep .b-back-tail{animation-duration:4s}
+@keyframes bbreathe{0%,100%{transform:rotate(3deg) scale(1)}50%{transform:rotate(3deg) scale(1.022)}}@keyframes bsoft{from{transform:translateY(1.2%) rotate(-3deg)}to{transform:translateY(.4%) rotate(3deg)}}
+.b-z{position:absolute;left:30%;top:6%;font:italic 600 calc(var(--k)*.15)/1 Cormorant,serif;color:#f7f1e2;text-shadow:0 1px 3px rgba(25,12,3,.9);opacity:0;pointer-events:none;display:none}#cat.sleep .b-z{display:block;animation:bz 3.9s ease-out infinite}#cat.sleep .b-z+.b-z{animation-delay:1.3s}#cat.sleep .b-z+.b-z+.b-z{animation-delay:2.6s}
+@keyframes bz{0%{opacity:0;transform:translate(0,30%) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(110%,-210%) scale(1.15) rotate(14deg)}}
 #cat.play :is(.b-paw-1,.b-paw-2,.b-paw-3,.b-paw-4){animation-duration:.42s}#cat.play .b-back-happy{opacity:0;animation:none}#cat.play .b-roll{animation-duration:1.5s}

@@ -1,17 +1,17 @@
 /* Breek, the family cat. He waits on the opening page, then wanders all over
    the table: along the bottom, up and down across the whole screen, and after
-   a ball of yarn. He sits, washes his face and flops onto his back. He keeps
+   a ball of yarn. He sits, washes his face and flops onto his back, where he also naps. He keeps
    off the record player. The round-eared black patch is on his left side only,
    so it shows when he walks to the left. A tap makes him happy. */
 (() => {
 'use strict';
 const table = document.querySelector('#table'), deck = document.querySelector('#deck'), env = document.querySelector('#envelope');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const img = n => `<img class="b-${n}" src="assets/img/breek/${n}.webp" alt="" draggable="false">`;
+const img = n => `<img class="b-${n}" src="assets/img/breek/${n}.webp?v=2" alt="" draggable="false">`;
 table.insertAdjacentHTML('beforeend', `<button id="cat" type="button" tabindex="-1" aria-label="Breek the cat" hidden><span class="b-hop">
   <span class="b-walk">${['walk-tail', 'leg-1', 'leg-2'].map(img).join('')}<span class="b-bob">${img('walk-body')}${img('walk-plain')}</span>${['leg-3', 'leg-4'].map(img).join('')}<span class="b-bob">${img('walk-hips')}<span class="b-face">${img('walk-head')}${img('walk-happy')}</span></span></span>
   <span class="b-sit">${img('sit-tail')}${img('sit-body')}${img('sit-leg-l')}${img('sit-leg-r')}<span class="b-look">${img('sit-tongue')}${img('sit-head')}${img('sit-happy')}</span>${img('sit-arm')}</span>
-  <span class="b-back"><span class="b-roll">${['back-shadow', 'back-tail', 'back-body', 'paw-3', 'paw-4', 'paw-1', 'paw-2'].map(img).join('')}<span class="b-look">${img('back-head')}${img('back-happy')}</span></span></span></span></button>`);
+  <span class="b-back"><span class="b-roll">${['back-shadow', 'back-tail', 'back-body', 'paw-3', 'paw-4', 'paw-1', 'paw-2'].map(img).join('')}<span class="b-look">${img('back-head')}${img('back-happy')}</span></span></span></span><i class="b-z">z</i><i class="b-z">z</i><i class="b-z">z</i></button>`);
 const cat = document.querySelector('#cat'), wait = ms => new Promise(r => setTimeout(r, ms));
 let run = 0, move = null, pets = -1e9, size = 0;
 const mode = m => { cat.className = m; };
@@ -30,7 +30,7 @@ function petted() { // happy eyes, a small hop and three hearts
 }
 cat.addEventListener('click', petted);
 
-async function walk(from, to, through, speed = .48) { // points on the table; through: taps reach what is under him
+async function walk(from, to, through, speed = .43) { // points on the table; through: taps reach what is under him
   mode('walk' + (to.x > from.x ? ' right' : '')); cat.style.pointerEvents = through ? 'none' : '';
   const slope = Math.max(-26, Math.min(26, Math.atan2(to.y - from.y, Math.abs(to.x - from.x)) * 57.3)) * (to.x > from.x ? 1 : -1); // leans into a climb
   cat.style.setProperty('--step', (.46 * .48 / speed).toFixed(3) + 's');
@@ -57,7 +57,7 @@ async function show(id, m, p, long) { // sit, wash, flop onto his back, sit agai
   mode('sit'); await rest(1800); if (!on()) return false;
   mode('sit groom'); await rest(6000); if (!on()) return false;
   mode('sit'); await rest(700); if (!on()) return false;
-  if (long) { await flop(x, p.y, 'back', -1); await rest(9000); if (!on()) return false; await flop(p.x, p.y, 'sit', 1); await rest(900); }
+  if (long) { await flop(x, p.y, 'back', -1); await rest(4500); if (!on()) return false; mode('back sleep'); await rest(11000); if (!on()) return false; mode('back'); await rest(1600); if (!on()) return false; await flop(p.x, p.y, 'sit', 1); await rest(900); }
   return on();
 }
 async function roam(id) { // in from the right, all the way across, back again, the full show, then out
@@ -122,6 +122,6 @@ addEventListener('resize', () => { if (!run || (innerWidth === w0 && Math.abs(in
 document.addEventListener('opening-go', () => { clear(); }); // steps aside while the envelope opens
 document.addEventListener('opening-gone', () => { lobby = false; table.append(cat); });
 document.addEventListener('invitation-open', life);
-if (opening) { opening.append(cat); (document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }))).then(() => lobby && !opening.classList.contains('go') && life()); }
+if (opening) { opening.append(cat); (document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }))).then(() => lobby && !opening.classList.contains('opened') && life()); }
 window.__cat = { acts, stop: () => { run++; if (move) move.cancel(); return run; }, life, flop, mode, at, el: cat };
 })();

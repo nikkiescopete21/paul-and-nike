@@ -320,5 +320,45 @@ $('#opening .env').onclick = () => $('#open').click();
 async function hint() { // the top card slides a little, showing that the stack can be swiped
   if (calm.matches || busy || motion || open) return; busy = true; motion = { dir: 1, side: -1, p: 0 };
   hinting = tween(1150, t => { motion.p = .075 * Math.sin(Math.PI * t); render(); }, easeIO); if (await hinting.done) { hinting = null; motion = null; render(); busy = false; } }
-$('#open').onclick = async () => { if ($('#opening').classList.contains('go')) return; play(); $('#opening').classList.add('go'); document.dispatchEvent(new Event('opening-go')); table.inert = false; await wait(420); document.body.classList.remove('closed'); await wait(1000); document.dispatchEvent(new Event('opening-gone')); $('#opening').remove(); order[0].el.focus({ preventScroll: true }); await wait(500); hint(); document.dispatchEvent(new Event('invitation-open')); };
+const nap = ms => new Promise(r => setTimeout(r, ms));
+function tuck() { // a copy of the first card waits inside the envelope, ready before the tap
+  const big = $('#opening .big'), win = $('.win', big), w = big.offsetWidth, key = [w, S.cw, S.ch].join(); if (win.dataset.key === key) return win.firstChild;
+  const rise = document.createElement('div'), card = order[0].el.cloneNode(true); rise.className = 'rise'; card.removeAttribute('tabindex'); card.removeAttribute('style'); rise.append(card); win.replaceChildren(rise); win.dataset.key = key;
+  sizeCard(rise, S.cw, S.ch); Object.assign(rise.style, { width: S.cw + 'px', height: S.ch + 'px', left: (w - S.cw) / 2 + 'px', transform: `translate(0px,${big.offsetHeight * .16}px) rotate(0deg) scale(${w * .76 / S.cw})` }); return rise;
+}
+addEventListener('load', () => setTimeout(() => $('#opening:not(.opened)') && tuck(), 120));
+/* The seal cracks, the flap swings up, the real first card rises out of the
+   pocket, then lands exactly where that card lies on the table. */
+async function unseal() {
+  const box = $('#opening'), big = $('.big', box), w = big.offsetWidth, h = big.offsetHeight, ex = big.offsetLeft, ey = big.offsetTop, top = order[0], q = s => $(s, big);
+  const go = (el, k, duration, delay = 0, easing = 'ease') => el.animate(k, { duration, delay, easing, fill: 'both' }).finished.catch(() => {});
+  const win = q('.win'), rise = tuck();
+  const s0 = w * .76 / S.cw, y0 = h * .16, rel = y0 + S.ch * s0 - h * .07, up = Math.min(rel, Math.max(0, ey + y0 - Math.max(16, innerHeight * .045))), D = rel - up;
+  const T = (x, y, r, s) => ({ transform: `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})` }), X = d => ({ transform: `perspective(1100px) rotateX(${d}deg)` });
+  go($('#open'), [{ opacity: 1 }, { opacity: 0, translate: '0 10px' }], 260);
+  go(big, [{ rotate: '-4deg', scale: 1 }, { rotate: '-3deg', scale: .965, offset: .3 }, { rotate: '0deg', scale: 1 }], 720, 0, 'ease-in-out');
+  const crack = d => [{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.2,.9,.3,1)' }, { transform: `translate(${d * 9}%,2%) rotate(${d * 7}deg)`, opacity: 1, offset: .28, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: `translate(${d * 46}%,150%) rotate(${d * 58}deg)`, opacity: 0 }];
+  go(q('.seal.l'), crack(-1), 780, 170); go(q('.seal.r'), crack(1), 780, 170);
+  await nap(560);
+  const front = q('.front .flap'), inside = q('.back .flap');
+  await go(front, [X(0), X(90)], 300, 0, 'cubic-bezier(.5,0,.9,.7)'); front.style.visibility = 'hidden'; inside.style.visibility = 'visible';
+  go(inside, [{ ...X(90), easing: 'cubic-bezier(.15,.6,.3,1)' }, { ...X(184), offset: .7, easing: 'ease-in-out' }, X(180)], 520);
+  await nap(230);
+  if (!calm.matches) for (let i = 0; i < 18; i++) { // petals and leaves from inside
+    const p = document.createElement('i'), a = (i / 17 - .5) * 2, r = Math.random(), x = ex + w * (.5 + a * .26), y = ey + h * .3; p.className = 'petal' + (i % 3 ? '' : ' g'); box.append(p);
+    const at = (dx, dy, t, z) => `translate(${x + dx}px,${y + dy}px) rotate(${t}deg) rotateY(${z}deg)`, side = a * w * (.22 + r * .22);
+    go(p, [{ transform: at(0, 0, a * 40, 0), opacity: 0, easing: 'cubic-bezier(.1,.6,.4,1)' }, { transform: at(side, -h * (.55 + r * .55), a * 160, 140), opacity: 1, offset: .32, easing: 'cubic-bezier(.45,0,.75,.75)' }, { transform: at(side * 1.7, h * (.9 + r * .7), a * 420, 420), opacity: 0 }], 1900 + r * 700, i % 6 * 45);
+  }
+  const E = 'cubic-bezier(.45,.02,.2,1)', out = { '.o1': '70vw -50vh', '.o4': '-60vw -40vh', '.o3': '-60vw 20vh', '.o2': '0 60vh' };
+  for (const k in out) go($(k, box), [{ translate: '0 0', opacity: 1 }, { opacity: 1, offset: .6 }, { translate: out[k], opacity: 0 }], 1300, 260, 'cubic-bezier(.6,0,.8,.4)');
+  for (const k of ['.back', '.win', '.front']) go(q(k), [{ translate: '0 0' }, { translate: `0 ${D}px` }], 1150, 0, E);
+  await go(rise, [T(0, y0, 0, s0), T(0, y0 - rel, 0, s0)], 1150, 0, E);
+  // free of the pocket: the envelope drops away and the card settles on the table
+  win.classList.add('out'); document.body.classList.add('settling'); document.body.classList.remove('closed');
+  const at = pose(top, 0), a = at.r * Math.PI / 180, tx = S.dx + at.x + Math.sin(a) * S.ch / 2 - ex - w / 2, ty = S.dy + at.y - Math.cos(a) * S.ch / 2 - ey - D;
+  for (const k of ['.back', '.front']) go(q(k), [{ translate: `0 ${D}px` }, { translate: `0 ${innerHeight + h}px` }], 620, 0, 'cubic-bezier(.6,0,.9,.6)');
+  await go(rise, [T(0, y0 - rel, 0, s0), T(tx, ty, at.r, 1)], 820, 40, 'cubic-bezier(.4,0,.15,1)');
+  await nap(60);
+}
+$('#open').onclick = async () => { const box = $('#opening'); if (box.classList.contains('opened')) return; play(); box.classList.add('opened'); document.dispatchEvent(new Event('opening-go')); try { await unseal(); } catch (e) { console.warn(e); } document.body.classList.remove('closed'); table.inert = false; document.dispatchEvent(new Event('opening-gone')); box.remove(); order[0].el.focus({ preventScroll: true }); await nap(800); document.body.classList.remove('settling'); hint(); document.dispatchEvent(new Event('invitation-open')); };
 })();
